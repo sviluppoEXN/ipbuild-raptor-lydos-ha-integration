@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Account Ariston NET",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Scegli lo scaldabagno",
+        "data": {
+          "gateway": "Dispositivo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nuova password",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email o password errate",
+      "cannot_connect": "Cloud Ariston non raggiungibile"
+    },
+    "abort": {
+      "no_devices": "Nessun Lydos Wifi trovato",
+      "already_configured": "Già configurato",
+      "reauth_successful": "Accesso aggiornato"
+    }
+  },
+  "entity": {
+    "water_heater": {
+      "boiler": {
+        "state": {
+          "manual": "Manuale",
+          "program": "Programma",
+          "boost": "Boost"
+        }
+      }
+    },
+    "sensor": {
+      "temp": {
+        "name": "Temperatura acqua"
+      },
+      "procreqtemp": {
+        "name": "Temperatura in lavorazione"
+      },
+      "avshw": {
+        "name": "Docce disponibili"
+      },
+      "rmtm": {
+        "name": "Tempo rimanente"
+      },
+      "energy_day": {
+        "name": "Consumo ultime 24 ore"
+      },
+      "energy_week": {
+        "name": "Consumo ultima settimana"
+      },
+      "energy_month": {
+        "name": "Consumo ultimo mese"
+      },
+      "energy_year": {
+        "name": "Consumo ultimo anno"
+      },
+      "energy_total": {
+        "name": "Energia totale"
+      }
+    },
+    "binary_sensor": {
+      "heatreq": {
+        "name": "In riscaldamento"
+      },
+      "antileg": {
+        "name": "Ciclo antilegionella"
+      }
+    },
+    "switch": {
+      "eco": {
+        "name": "Eco"
+      },
+      "medantilegionellaonoff": {
+        "name": "Antilegionella"
+      }
+    },
+    "number": {
+      "medmaxsetpointtemperature": {
+        "name": "Temperatura massima"
+      }
+    }
+  }
+}

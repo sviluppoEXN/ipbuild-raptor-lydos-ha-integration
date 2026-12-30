@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ariston NET account",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Choose the water heater",
+        "data": {
+          "gateway": "Device"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New password",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email or password",
+      "cannot_connect": "Cannot reach Ariston cloud"
+    },
+    "abort": {
+      "no_devices": "No Lydos Wifi found",
+      "already_configured": "Already configured",
+      "reauth_successful": "Access updated"
+    }
+  },
+  "entity": {
+    "water_heater": {
+      "boiler": {
+        "state": {
+          "manual": "Manual",
+          "program": "Program",
+          "boost": "Boost"
+        }
+      }
+    },
+    "sensor": {
+      "temp": {
+        "name": "Water temperature"
+      },
+      "procreqtemp": {
+        "name": "Process temperature"
+      },
+      "avshw": {
+        "name": "Available showers"
+      },
+      "rmtm": {
+        "name": "Remaining time"
+      },
+      "energy_day": {
+        "name": "Energy last 24 hours"
+      },
+      "energy_week": {
+        "name": "Energy last week"
+      },
+      "energy_month": {
+        "name": "Energy last month"
+      },
+      "energy_year": {
+        "name": "Energy last year"
+      },
+      "energy_total": {
+        "name": "Total energy"
+      }
+    },
+    "binary_sensor": {
+      "heatreq": {
+        "name": "Heating"
+      },
+      "antileg": {
+        "name": "Anti-legionella cycle"
+      }
+    },
+    "switch": {
+      "eco": {
+        "name": "Eco"
+      },
+      "medantilegionellaonoff": {
+        "name": "Anti-legionella"
+      }
+    },
+    "number": {
+      "medmaxsetpointtemperature": {
+        "name": "Maximum temperature"
+      }
+    }
+  }
+}
