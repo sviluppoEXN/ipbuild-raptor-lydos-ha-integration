@@ -26,7 +26,7 @@
       "cannot_connect": "Cloud Ariston non raggiungibile"
     },
     "abort": {
-      "no_devices": "Nessun Lydos Wifi trovato",
+      "no_devices": "Nessun modello compatibile. Trovati sull'account: {found}",
       "already_configured": "Già configurato",
       "reauth_successful": "Accesso aggiornato"
     }

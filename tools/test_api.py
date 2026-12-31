@@ -7,7 +7,7 @@ import pathlib
 
 import aiohttp
 
-path = pathlib.Path(__file__).parents[1] / "custom_components/ipbuild_raptor_lydos_ha_integration/api.py"
+path = pathlib.Path(__file__).parents[1] / "custom_components/raptor_boiler/api.py"
 spec = importlib.util.spec_from_file_location("api", path)
 api_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(api_mod)
@@ -23,7 +23,7 @@ async def main():
             gw = plant["gw"]
             print("\n==", plant.get("name"), "| wheType:", plant.get("wheType"),
                   "| wheModelType:", plant.get("wheModelType"))
-            if plant.get("wheType") == 3:
+            if plant.get("wheType") in (3, 5, 6, 7, 8):
                 print("DATI:", json.dumps(await api.get_data(gw), indent=2))
                 print("CONSUMI:", json.dumps(await api.get_consumptions(gw)))
                 print("IMPOSTAZIONI:", json.dumps(await api.get_settings(gw), indent=2))

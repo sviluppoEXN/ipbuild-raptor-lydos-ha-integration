@@ -1,11 +1,10 @@
-from .project_config import (  # noqa: F401
-    BASE_URL, DEFAULT_SCAN_INTERVAL, DEVICE_HW_VERSION, DEVICE_MANUFACTURER, DEVICE_MODEL,
-    DEVICE_SERIAL, DEVICE_SW_VERSION, DEVICE_TITLE, DOMAIN, ENERGY_SCAN_MINUTES, REQUEST_TIMEOUT,
-)
-
+DOMAIN = "raptor_boiler"
 CONF_GATEWAY = "gateway"
+SCAN_INTERVAL_SECONDS = 180  # intervallo prudente: il cloud limita le richieste
 
-WHE_TYPE_LYDOS = 3
+# scaldabagni che usano le stesse chiamate "medPlantData"
+SUPPORTED_WHE_TYPES = (3, 5, 6, 7, 8)
+BOOST_WHE_TYPES = (3, 8)  # solo questi hanno la modalità boost
 MIN_TEMP = 40.0
 DEFAULT_MAX_TEMP = 80.0
 

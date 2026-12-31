@@ -7,7 +7,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import AristonApi, AristonAuthError, AristonError
-from .const import CONF_GATEWAY, DEVICE_TITLE
+from .const import CONF_GATEWAY
 from .coordinator import BoilerCoordinator, EnergyCoordinator
 
 PLATFORMS = [
@@ -34,13 +34,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         plants = await api.get_plants()
     except AristonError as err:
         raise ConfigEntryNotReady(str(err)) from err
-    model_type = next(
-        (p.get("wheModelType", 0) for p in plants if p["gw"] == entry.data[CONF_GATEWAY]), 0)
+    plant = next((p for p in plants if p["gw"] == entry.data[CONF_GATEWAY]), {})
+    coordinator.whe_type = plant.get("wheType")
+    model_type = (coordinator.whe_type, plant.get("wheModelType"))
     coordinator.energy = EnergyCoordinator(hass, entry, api, model_type)
     await coordinator.energy.async_refresh()  # non blocca l'avvio se fallisce
     entry.runtime_data = coordinator
-    if entry.title != DEVICE_TITLE:
-        hass.config_entries.async_update_entry(entry, title=DEVICE_TITLE)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
