@@ -20,7 +20,7 @@ Il codice Python invece legge questo file direttamente, senza passaggi.
 # Non cambiarlo se non rinomini anche la cartella (e le entita' gia' create si perderebbero).
 DOMAIN = "ipbuild_raptor_lydos_ha_integration"
 
-VERSION = "1.1.0"                          # versione che vede HACS / Home Assistant
+VERSION = "1.1.1"                          # versione che vede HACS / Home Assistant
 NAME = "Raptor Boiler Tools"               # nome dell'integrazione (manifest, hacs.json, titoli)
 DEVICE_TITLE = "ipbuild\u00ae Raptor Lydos"  # titolo della voce e del dispositivo in HA
 

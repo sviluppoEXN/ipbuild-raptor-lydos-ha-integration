@@ -9,7 +9,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import AristonApi, AristonAuthError, AristonError
-from .const import CONF_GATEWAY, DOMAIN, ENERGY_SCAN_MINUTES, DEFAULT_SCAN_INTERVAL
+from .const import CONF_GATEWAY, DOMAIN, SCAN_INTERVAL_SECONDS
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -18,7 +18,7 @@ class BoilerCoordinator(DataUpdateCoordinator[dict]):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, api: AristonApi) -> None:
         super().__init__(
             hass, _LOGGER, name=DOMAIN, config_entry=entry,
-            update_interval=timedelta(seconds=DEFAULT_SCAN_INTERVAL),
+            update_interval=timedelta(seconds=SCAN_INTERVAL_SECONDS),
         )
         self.api = api
         self.gw: str = entry.data[CONF_GATEWAY]
@@ -49,10 +49,10 @@ class EnergyCoordinator(DataUpdateCoordinator[list]):
     """Consumi: letti più di rado e separati, così un errore non blocca il resto."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, api: AristonApi,
-                 model_type: int) -> None:
+                 model_type: tuple) -> None:
         super().__init__(
             hass, _LOGGER, name=f"{DOMAIN}_energy", config_entry=entry,
-            update_interval=timedelta(minutes=ENERGY_SCAN_MINUTES),
+            update_interval=timedelta(minutes=30),
         )
         self.api = api
         self.gw: str = entry.data[CONF_GATEWAY]

@@ -3,7 +3,7 @@ from homeassistant.components.water_heater import (
 )
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
 
-from .const import DEFAULT_MAX_TEMP, MIN_TEMP, MODES, SET_MAX_TEMP
+from .const import BOOST_WHE_TYPES, DEFAULT_MAX_TEMP, MIN_TEMP, MODES, SET_MAX_TEMP
 from .entity import BoilerEntity
 
 
@@ -16,12 +16,16 @@ class Boiler(BoilerEntity, WaterHeaterEntity):
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 1
     _attr_min_temp = MIN_TEMP
-    _attr_operation_list = list(MODES.values())
     _attr_supported_features = (
         WaterHeaterEntityFeature.TARGET_TEMPERATURE
         | WaterHeaterEntityFeature.OPERATION_MODE
         | WaterHeaterEntityFeature.ON_OFF
     )
+
+    def __init__(self, coordinator, key):
+        super().__init__(coordinator, key)
+        boost = coordinator.whe_type in BOOST_WHE_TYPES
+        self._attr_operation_list = [m for m in MODES.values() if boost or m != "boost"]
 
     @property
     def max_temp(self):

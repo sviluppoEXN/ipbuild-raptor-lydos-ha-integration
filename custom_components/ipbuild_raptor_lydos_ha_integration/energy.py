@@ -23,14 +23,14 @@ def total(sequences: list, period: int) -> float | None:
     return round(sum(float(v) for v in values if v is not None), 3)
 
 
-def bucket_hours(sequences: list, model_type: int) -> int:
-    """Il Lydos modello 21 usa intervalli di 2 ore per il consumo totale ACS."""
+def bucket_hours(sequences: list, model_type: tuple) -> int:
+    """Alcuni modelli (es. Lydos 21) usano intervalli di 2 ore per il consumo totale ACS."""
     kind = next((k for k in TYPES for s in sequences
                  if s.get("k") == k and s.get("p") == DAY and s.get("v")), None)
-    return 2 if kind == 2 and model_type == 21 else 1
+    return 2 if kind == 2 and model_type in ((3, 21), (5, 25), (6, 4)) else 1
 
 
-def new_energy(sequences: list, model_type: int, last: datetime | None,
+def new_energy(sequences: list, model_type: tuple, last: datetime | None,
                now: datetime) -> tuple[float, datetime | None]:
     """kWh degli intervalli non ancora contati e inizio dell'ultimo contato.
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow
@@ -7,10 +9,12 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import AristonApi, AristonAuthError, AristonError
-from .const import CONF_GATEWAY, DEVICE_TITLE, DOMAIN, WHE_TYPE_LYDOS
+from .const import CONF_GATEWAY, DOMAIN, SUPPORTED_WHE_TYPES
+
+_LOGGER = logging.getLogger(__name__)
 
 
-class RaptorLydosConfigFlow(ConfigFlow, domain=DOMAIN):
+class RaptorBoilerConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     def __init__(self) -> None:
@@ -38,10 +42,16 @@ class RaptorLydosConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._creds = user_input
                 self._plants = {
                     p["gw"]: p.get("name") or p["gw"]
-                    for p in plants if p.get("wheType") == WHE_TYPE_LYDOS
+                    for p in plants if p.get("wheType") in SUPPORTED_WHE_TYPES
                 }
                 if not self._plants:
-                    return self.async_abort(reason="no_devices")
+                    found = "; ".join(
+                        f"{p.get('name') or 'senza nome'}: wheType {p.get('wheType')}, "
+                        f"modello {p.get('wheModelType')}" for p in plants
+                    ) or "-"
+                    _LOGGER.warning("Nessun dispositivo compatibile. Trovati: %s", found)
+                    return self.async_abort(
+                        reason="no_devices", description_placeholders={"found": found})
                 return await self.async_step_device()
         return self.async_show_form(
             step_id="user", errors=errors,
@@ -56,7 +66,7 @@ class RaptorLydosConfigFlow(ConfigFlow, domain=DOMAIN):
             await self.async_set_unique_id(gw)
             self._abort_if_unique_id_configured()
             return self.async_create_entry(
-                title=DEVICE_TITLE, data={**self._creds, CONF_GATEWAY: gw}
+                title=self._plants[gw], data={**self._creds, CONF_GATEWAY: gw}
             )
         return self.async_show_form(
             step_id="device",
