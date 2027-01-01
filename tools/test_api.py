@@ -7,7 +7,7 @@ import pathlib
 
 import aiohttp
 
-path = pathlib.Path(__file__).parents[1] / "custom_components/raptor_boiler/api.py"
+path = pathlib.Path(__file__).parents[1] / "custom_components/ipbuild_raptor_lydos_ha_integration/api.py"
 spec = importlib.util.spec_from_file_location("api", path)
 api_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(api_mod)

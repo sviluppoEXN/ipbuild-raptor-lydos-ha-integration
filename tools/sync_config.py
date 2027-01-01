@@ -58,6 +58,14 @@ def texts(t: dict) -> dict:
     }
 
 
+def source_strings(t: dict) -> dict:
+    """strings.json: i testi ripetuti vanno scritti come riferimento (richiesto da hassfest)."""
+    data = texts(t)
+    data["config"]["step"]["reauth_confirm"]["data"]["password"] = (
+        f"[%key:component::{cfg.DOMAIN}::config::step::user::data::password%]")
+    return data
+
+
 def dump(data: dict) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
@@ -67,6 +75,7 @@ files: dict[Path, str] = {
     COMP / "manifest.json": dump({
         "domain": cfg.DOMAIN,
         "name": cfg.NAME,
+        "categories": cfg.CATEGORIES,
         "codeowners": cfg.CODEOWNERS,
         "config_flow": True,
         "documentation": repo_url,
@@ -77,7 +86,7 @@ files: dict[Path, str] = {
         "version": cfg.VERSION,
     }),
     ROOT / "hacs.json": dump({"name": cfg.NAME, "homeassistant": cfg.HA_MIN_VERSION}),
-    COMP / "strings.json": dump(texts(cfg.TRANSLATIONS["en"])),
+    COMP / "strings.json": dump(source_strings(cfg.TRANSLATIONS["en"])),
 }
 for lang, t in cfg.TRANSLATIONS.items():
     files[COMP / "translations" / f"{lang}.json"] = dump(texts(t))

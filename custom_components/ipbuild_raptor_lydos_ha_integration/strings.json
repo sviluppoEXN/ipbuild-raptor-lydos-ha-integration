@@ -17,7 +17,7 @@
       "reauth_confirm": {
         "title": "New password",
         "data": {
-          "password": "Password"
+          "password": "[%key:component::ipbuild_raptor_lydos_ha_integration::config::step::user::data::password%]"
         }
       }
     },

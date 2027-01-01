@@ -1,6 +1,9 @@
 {
   "domain": "ipbuild_raptor_lydos_ha_integration",
   "name": "Raptor Boiler Tools",
+  "categories": [
+    "climate.water_heaters"
+  ],
   "codeowners": [
     "@sviluppoEXN"
   ],
@@ -10,5 +13,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/sviluppoEXN/ipbuild-raptor-lydos-ha-integration/issues",
   "requirements": [],
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
