@@ -1,0 +1,21 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ["custom_components/*/manifest.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Crea la release se la versione è nuova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(jq -r .version custom_components/*/manifest.json)
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --target "$GITHUB_SHA" --title "$V" --generate-notes
