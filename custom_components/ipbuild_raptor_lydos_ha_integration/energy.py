@@ -9,6 +9,11 @@ DAY, WEEK, MONTH, YEAR = 1, 2, 3, 4
 
 
 def buckets(sequences: list, period: int) -> list | None:
+    # pompa di calore (ibridi e Nuos): compressore (8) + resistenza (9)
+    found = {s.get("k"): s["v"] for s in sequences if s.get("p") == period and s.get("v")}
+    if 8 in found:
+        other = found.get(9) or [0] * len(found[8])
+        return [(a or 0) + (b or 0) for a, b in zip(found[8], other)]
     for kind in TYPES:
         for seq in sequences:
             if seq.get("k") == kind and seq.get("p") == period and seq.get("v"):

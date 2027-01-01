@@ -26,7 +26,7 @@
       "cannot_connect": "Cloud Ariston non raggiungibile"
     },
     "abort": {
-      "no_devices": "Nessun Lydos Wifi trovato",
+      "no_devices": "Nessuno scaldabagno supportato. Dispositivi sull'account: {found}",
       "already_configured": "Già configurato",
       "reauth_successful": "Accesso aggiornato"
     }
@@ -35,6 +35,13 @@
     "water_heater": {
       "boiler": {
         "state": {
+          "night": "Notte",
+          "imemory": "i-Memory",
+          "green": "Green",
+          "comfort": "Comfort",
+          "fast": "Veloce",
+          "auto": "Auto",
+          "green_plus": "Green Plus",
           "manual": "Manuale",
           "program": "Programma",
           "boost": "Boost"
@@ -82,6 +89,9 @@
       "eco": {
         "name": "Eco"
       },
+      "boost": {
+        "name": "Boost"
+      },
       "medantilegionellaonoff": {
         "name": "Antilegionella"
       }
@@ -89,6 +99,9 @@
     "number": {
       "medmaxsetpointtemperature": {
         "name": "Temperatura massima"
+      },
+      "reqshw": {
+        "name": "Docce richieste"
       }
     }
   }

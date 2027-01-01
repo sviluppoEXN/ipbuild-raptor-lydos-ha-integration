@@ -29,6 +29,25 @@ class RaptorBoilerConfigFlow(ConfigFlow, domain=DOMAIN):
         await api.login()
         return await api.get_plants()
 
+    async def _describe(self, creds: dict, velis: list[dict]) -> str:
+        """Testo per capire cosa risponde il cloud quando non c'e' nulla di compatibile."""
+        plants = velis
+        if not plants:
+            api = AristonApi(
+                async_get_clientsession(self.hass),
+                creds[CONF_USERNAME], creds[CONF_PASSWORD],
+            )
+            try:
+                await api.login()
+                plants = await api.get_all_plants()
+            except AristonError as err:
+                return f"velis/plants vuoto, remote/plants errore: {err}"
+        source = "velis" if velis else "remote"
+        return "; ".join(
+            f"[{source}] {p.get('name') or 'senza nome'}: sys {p.get('sys')}, "
+            f"wheType {p.get('wheType')}, modello {p.get('wheModelType')}" for p in plants
+        ) or "nessun dispositivo"
+
     async def async_step_user(self, user_input=None):
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -45,10 +64,7 @@ class RaptorBoilerConfigFlow(ConfigFlow, domain=DOMAIN):
                     for p in plants if p.get("wheType") in SUPPORTED_WHE_TYPES
                 }
                 if not self._plants:
-                    found = "; ".join(
-                        f"{p.get('name') or 'senza nome'}: wheType {p.get('wheType')}, "
-                        f"modello {p.get('wheModelType')}" for p in plants
-                    ) or "-"
+                    found = await self._describe(user_input, plants)
                     _LOGGER.warning("Nessun dispositivo compatibile. Trovati: %s", found)
                     return self.async_abort(
                         reason="no_devices", description_placeholders={"found": found})

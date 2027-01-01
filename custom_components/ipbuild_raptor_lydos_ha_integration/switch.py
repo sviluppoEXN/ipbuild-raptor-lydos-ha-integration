@@ -1,23 +1,38 @@
 from homeassistant.components.switch import SwitchEntity
 
-from .const import SET_ANTILEG
 from .entity import BoilerEntity
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
-    async_add_entities(
-        [EcoSwitch(coordinator, "eco"), AntiLegSwitch(coordinator, SET_ANTILEG)])
+    model = coordinator.model
+    entities = []
+    if model.eco:
+        entities.append(DataSwitch(coordinator, "eco", "eco", "switchEco"))
+    if model.boost_switch:
+        entities.append(DataSwitch(coordinator, "boost", "boostOn", "boost"))
+    if model.antileg_key:
+        entities.append(AntiLegSwitch(coordinator, model.antileg_key))
+    async_add_entities(entities)
 
 
-class EcoSwitch(BoilerEntity, SwitchEntity):
+class DataSwitch(BoilerEntity, SwitchEntity):
+    def __init__(self, coordinator, key, field, action):
+        super().__init__(coordinator, key)
+        self._field = field
+        self._action = action
+
     @property
     def is_on(self):
-        return self.data.get("eco")
+        return self.data.get(self._field)
 
     async def _set(self, value):
-        await self.coordinator.async_send(
-            self.coordinator.api.set_eco(self.coordinator.gw, value), "data", "eco", value)
+        # switchEco esiste solo sotto medPlantData, anche per il modello Evo
+        if self._action == "switchEco" and self.coordinator.model.path == "plantData":
+            await self.coordinator.api.post("medPlantData", self.coordinator.gw, self._action, value)
+            await self.coordinator.async_request_refresh()
+            return
+        await self.coordinator.async_send(self._action, value, "data", self._field, value)
 
     async def async_turn_on(self, **kwargs):
         await self._set(True)
@@ -27,16 +42,19 @@ class EcoSwitch(BoilerEntity, SwitchEntity):
 
 
 class AntiLegSwitch(BoilerEntity, SwitchEntity):
+    def __init__(self, coordinator, key):
+        super().__init__(coordinator, key)
+        self._attr_translation_key = "medantilegionellaonoff"  # stesso nome per tutti
+
     @property
     def is_on(self):
         value = self.settings.get(self._key)
         return None if value is None else bool(value)
 
     async def _set(self, value):
+        body = {self._key: {"new": float(value), "old": float(bool(self.is_on))}}
         await self.coordinator.async_send(
-            self.coordinator.api.set_setting(
-                self.coordinator.gw, self._key, float(value), float(bool(self.is_on))),
-            "settings", self._key, float(value))
+            "plantSettings", body, "settings", self._key, float(value))
 
     async def async_turn_on(self, **kwargs):
         await self._set(True)

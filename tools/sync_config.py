@@ -33,8 +33,8 @@ PLATFORM_KEYS = {
     "sensor": ("temp", "procreqtemp", "avshw", "rmtm", "energy_day", "energy_week",
                "energy_month", "energy_year", "energy_total"),
     "binary_sensor": ("heatreq", "antileg"),
-    "switch": ("eco", "medantilegionellaonoff"),
-    "number": ("medmaxsetpointtemperature",),
+    "switch": ("eco", "boost", "medantilegionellaonoff"),
+    "number": ("medmaxsetpointtemperature", "reqshw"),
 }
 
 

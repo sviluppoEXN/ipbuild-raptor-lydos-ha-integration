@@ -77,33 +77,23 @@ class AristonApi:
     async def get_plants(self) -> list[dict[str, Any]]:
         return await self._request("GET", "velis/plants") or []
 
-    async def get_data(self, gw: str) -> dict[str, Any]:
-        data = await self._request("GET", f"velis/medPlantData/{gw}")
+    async def get_all_plants(self) -> list[dict[str, Any]]:
+        """Tutti i dispositivi dell'account, non solo i Velis (serve per la diagnosi)."""
+        return await self._request("GET", "remote/plants/lite") or []
+
+    # "path" e' il tipo di dati del modello (vedi models.py)
+    async def get_data(self, path: str, gw: str) -> dict[str, Any]:
+        data = await self._request("GET", f"velis/{path}/{gw}")
         if not data:
             raise AristonError("Nessun dato dal dispositivo")
         return data
 
-    async def get_consumptions(self, gw: str) -> list[dict[str, Any]]:
+    async def get_consumptions(self, gw: str, usages: str) -> list[dict[str, Any]]:
         return await self._request(
-            "GET", f"remote/reports/{gw}/consSequencesApi8?usages=Dhw") or []
+            "GET", f"remote/reports/{gw}/consSequencesApi8?usages={usages}") or []
 
-    async def get_settings(self, gw: str) -> dict[str, Any]:
-        return await self._request("GET", f"velis/medPlantData/{gw}/plantSettings") or {}
+    async def get_settings(self, path: str, gw: str) -> dict[str, Any]:
+        return await self._request("GET", f"velis/{path}/{gw}/plantSettings") or {}
 
-    async def _post(self, gw: str, action: str, body: Any) -> None:
-        await self._request("POST", f"velis/medPlantData/{gw}/{action}", body)
-
-    async def set_temperature(self, gw: str, value: float) -> None:
-        await self._post(gw, "temperature", {"new": value})
-
-    async def set_mode(self, gw: str, value: int) -> None:
-        await self._post(gw, "mode", {"new": value})
-
-    async def set_power(self, gw: str, value: bool) -> None:
-        await self._post(gw, "switch", value)
-
-    async def set_eco(self, gw: str, value: bool) -> None:
-        await self._post(gw, "switchEco", value)
-
-    async def set_setting(self, gw: str, name: str, new: float, old: float) -> None:
-        await self._post(gw, "plantSettings", {name: {"new": new, "old": old}})
+    async def post(self, path: str, gw: str, action: str, body: Any) -> None:
+        await self._request("POST", f"velis/{path}/{gw}/{action}", body)

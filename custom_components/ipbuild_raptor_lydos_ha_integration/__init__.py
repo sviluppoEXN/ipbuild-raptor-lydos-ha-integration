@@ -7,7 +7,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import AristonApi, AristonAuthError, AristonError
-from .const import CONF_GATEWAY
+from .const import CONF_GATEWAY, SUPPORTED_WHE_TYPES
 from .coordinator import BoilerCoordinator, EnergyCoordinator
 
 PLATFORMS = [
@@ -28,14 +28,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except AristonError as err:
         raise ConfigEntryNotReady(str(err)) from err
 
-    coordinator = BoilerCoordinator(hass, entry, api)
-    await coordinator.async_config_entry_first_refresh()
     try:
         plants = await api.get_plants()
     except AristonError as err:
         raise ConfigEntryNotReady(str(err)) from err
     plant = next((p for p in plants if p["gw"] == entry.data[CONF_GATEWAY]), {})
-    coordinator.whe_type = plant.get("wheType")
+    whe_type = plant.get("wheType")
+    if whe_type not in SUPPORTED_WHE_TYPES:
+        raise ConfigEntryNotReady(f"Scaldabagno non trovato o non supportato: wheType {whe_type}")
+    coordinator = BoilerCoordinator(hass, entry, api, whe_type)
+    await coordinator.async_config_entry_first_refresh()
     model_type = (coordinator.whe_type, plant.get("wheModelType"))
     coordinator.energy = EnergyCoordinator(hass, entry, api, model_type)
     await coordinator.energy.async_refresh()  # non blocca l'avvio se fallisce

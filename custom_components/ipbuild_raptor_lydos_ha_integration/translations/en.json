@@ -26,7 +26,7 @@
       "cannot_connect": "Cannot reach Ariston cloud"
     },
     "abort": {
-      "no_devices": "No Lydos Wifi found",
+      "no_devices": "No supported water heater found. Devices on the account: {found}",
       "already_configured": "Already configured",
       "reauth_successful": "Access updated"
     }
@@ -35,6 +35,13 @@
     "water_heater": {
       "boiler": {
         "state": {
+          "night": "Night",
+          "imemory": "i-Memory",
+          "green": "Green",
+          "comfort": "Comfort",
+          "fast": "Fast",
+          "auto": "Auto",
+          "green_plus": "Green Plus",
           "manual": "Manual",
           "program": "Program",
           "boost": "Boost"
@@ -82,6 +89,9 @@
       "eco": {
         "name": "Eco"
       },
+      "boost": {
+        "name": "Boost"
+      },
       "medantilegionellaonoff": {
         "name": "Anti-legionella"
       }
@@ -89,6 +99,9 @@
     "number": {
       "medmaxsetpointtemperature": {
         "name": "Maximum temperature"
+      },
+      "reqshw": {
+        "name": "Requested showers"
       }
     }
   }

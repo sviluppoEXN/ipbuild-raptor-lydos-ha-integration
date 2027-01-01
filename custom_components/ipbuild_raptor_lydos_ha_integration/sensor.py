@@ -27,7 +27,8 @@ PERIODS = (
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
-    async_add_entities(BoilerSensor(coordinator, *s) for s in SENSORS)
+    async_add_entities(BoilerSensor(coordinator, *s) for s in SENSORS
+                       if s[0] in coordinator.data["data"])
     async_add_entities(
         PeriodEnergy(coordinator.energy, key, period) for key, period in PERIODS)
     async_add_entities([TotalEnergy(coordinator.energy, "energy_total")])

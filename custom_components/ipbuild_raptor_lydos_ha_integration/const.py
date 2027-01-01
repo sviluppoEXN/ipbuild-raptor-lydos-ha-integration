@@ -6,14 +6,8 @@ from .project_config import (  # noqa: F401
 CONF_GATEWAY = "gateway"
 SCAN_INTERVAL_SECONDS = 180  # intervallo prudente: il cloud limita le richieste
 
-# scaldabagni che usano le stesse chiamate "medPlantData"
-SUPPORTED_WHE_TYPES = (3, 5, 6, 7, 8)
-BOOST_WHE_TYPES = (3, 8)  # solo questi hanno la modalità boost
+from .models import MODELS
+
+SUPPORTED_WHE_TYPES = tuple(MODELS)
 MIN_TEMP = 40.0
 DEFAULT_MAX_TEMP = 80.0
-
-# valore API -> stato in Home Assistant
-MODES = {1: "manual", 5: "program", 9: "boost"}
-
-SET_MAX_TEMP = "MedMaxSetpointTemperature"
-SET_ANTILEG = "MedAntilegionellaOnOff"
